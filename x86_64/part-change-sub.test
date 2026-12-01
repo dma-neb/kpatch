@@ -1,0 +1,12 @@
+#!/bin/bash
+source $KPATCH_TEST_LIBRARY
+
+assert_func_patched() {
+	if ! readelf -p .kpatch.strings "$FILE" 2>/dev/null | grep -qF -- "$1"; then
+		echo "$FILE: assertion failed: '$1' not registered in .kpatch.funcs" 1>&2
+		exit 1
+	fi
+	return 0
+}
+
+assert_func_patched snd_timer_interrupt.part.0
